@@ -1,0 +1,14 @@
+{
+  "name": "astro-pet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hand-crafted pixel desktop companion for browser and desktop.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
