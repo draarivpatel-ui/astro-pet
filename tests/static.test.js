@@ -22,13 +22,18 @@ test('browser sprite matrix stays a 16 by 16 indexed bitmap', () => {
   }
 });
 
+// Social preview meta tags name absolute URLs for link unfurlers. The browser
+// never requests them, so they are left out of the external URL check.
+const SOCIAL_META = /<meta (?:property="og:(?:url|image)"|name="twitter:image") content="[^"]*" \/>/g;
+
 test('browser entry uses local static assets only', () => {
   const html = readText('index.html');
   assert.match(html, /<link rel="stylesheet" href="styles\.css" \/>/);
   assert.match(html, /<script src="app\.js"><\/script>/);
   for (const name of ['index.html', 'app.js', 'styles.css']) {
-    assert.doesNotMatch(readText(name), /https?:\/\//, `${name} has no external URL`);
-    assert.doesNotMatch(readText(name), /fetch\(|XMLHttpRequest/, `${name} has no network request API`);
+    const source = readText(name).replace(SOCIAL_META, '');
+    assert.doesNotMatch(source, /https?:\/\//, `${name} has no external URL`);
+    assert.doesNotMatch(source, /fetch\(|XMLHttpRequest/, `${name} has no network request API`);
   }
 });
 
